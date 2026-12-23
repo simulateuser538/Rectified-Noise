@@ -1,0 +1,128 @@
+{
+  "afhq": {
+    "backbone": "0200000.pt",
+    "source": [
+      "xiangzai/recitified_noise",
+      "recitified_noise/afhq_pretrained.pt"
+    ],
+    "sha256": {
+      "0200000.pt": "8cb63d8bc0e1d93f99d6865d651bf3175aba15aaf06556efa1a4570dc1ef9673",
+      "depth_0.pt": "3008ccf678b5c11336b7e18898820a06261291f0231fdc0704a9c760015321d4",
+      "depth_1.pt": "fb20ed910da4bb0b4729d1acb9936027d1ef804cf5f6fe1cccb24384b2a58ab8",
+      "depth_2.pt": "71909bb660982c5931ba64b95cfec7c897541122331d5b15d085ac0d87a4952e"
+    },
+    "world_size": 2,
+    "training": {
+      "variance_loss": "mse-nll",
+      "global_batch_size": 64,
+      "num_workers": 4,
+      "global_seed": 801
+    },
+    "sampling": {
+      "model": "SiT-B/2",
+      "num_classes": 3,
+      "sample_classes": 3,
+      "image_size": 256,
+      "vae": "ema",
+      "learn_mu": true,
+      "taper_noise": true,
+      "variance_share": 0.05,
+      "brownian_scale": 1.0,
+      "cfg_scale": 1.0,
+      "num_candidates": 1,
+      "num_sampling_steps": 100,
+      "num_fid_samples": 15000,
+      "global_seed": 801,
+      "per_proc_batch_size": 32,
+      "sampling_method": "Euler",
+      "diffusion_form": "sigma",
+      "diffusion_norm": 1.0,
+      "last_step": "Mean",
+      "last_step_size": 0.04
+    }
+  },
+  "celebahq": {
+    "backbone": "celeba_pretrained.pt",
+    "source": [
+      "xiangzai/recitified_noise",
+      "recitified_noise/celeba_pretrained.pt"
+    ],
+    "sha256": {
+      "celeba_pretrained.pt": "c2fa7cb758f086b7557d28c0f4dc5f6714cbfa12346db42820dfee5a194716d9",
+      "depth_0.pt": "a96034974b209dbe6d850888fe1b878805d05ee8952484cf09575f49e5abd8f9",
+      "depth_1.pt": "de69781582a6adb8986ab516ba303ca486881c9e6a92a8b3722ef89e51a043a1",
+      "depth_2.pt": "094bea328fc1beda4d50fb414fac5a1e855a561b97f11c504aa25649bede212d"
+    },
+    "world_size": 2,
+    "training": {
+      "variance_loss": "mse-nll",
+      "global_batch_size": 64,
+      "num_workers": 4,
+      "global_seed": 801
+    },
+    "sampling": {
+      "model": "SiT-B/2",
+      "num_classes": 3,
+      "sample_classes": 2,
+      "image_size": 256,
+      "vae": "ema",
+      "learn_mu": true,
+      "taper_noise": true,
+      "variance_share": 0.05,
+      "brownian_scale": 0.95,
+      "cfg_scale": 1.0,
+      "num_candidates": 1,
+      "num_sampling_steps": 100,
+      "num_fid_samples": 30000,
+      "global_seed": 801,
+      "per_proc_batch_size": 32,
+      "sampling_method": "Euler",
+      "diffusion_form": "sigma",
+      "diffusion_norm": 1.0,
+      "last_step": "Mean",
+      "last_step_size": 0.04
+    }
+  },
+  "imagenet": {
+    "backbone": "SiT-XL-2-256.pt",
+    "source": [
+      "xiangzai/recitified_noise",
+      "recitified_noise/SiT-XL-2-256.pt"
+    ],
+    "sha256": {
+      "SiT-XL-2-256.pt": "e645b5cd82d1d645cfd9b7c96041b56b2a0aa61faed90c0869e79be02ab55aca",
+      "depth_0.pt": "277765e543ff4fdd70def9a6b6d5b18595ba99521950145d5badab6970573be0",
+      "depth_1.pt": "d1442af2ddf284f1d001c770f374fe334f9383c3106753c60cd76f1625325d16",
+      "depth_2.pt": "1dd208457290627f281ef33ad6dd51586c2023d0a64864d97c1c3b3fce11dbf4"
+    },
+    "world_size": 4,
+    "training": {
+      "variance_loss": "mse-nll",
+      "global_batch_size": 64,
+      "num_workers": 6,
+      "global_seed": 801
+    },
+    "sampling": {
+      "model": "SiT-XL/2",
+      "num_classes": 1000,
+      "sample_classes": 1000,
+      "image_size": 256,
+      "vae": "ema",
+      "learn_mu": true,
+      "taper_noise": true,
+      "variance_share": 0.05,
+      "brownian_scale": 0.95,
+      "cfg_scale": 1.0,
+      "num_candidates": 1,
+      "num_sampling_steps": 100,
+      "num_fid_samples": 50000,
+      "global_seed": 801,
+      "per_proc_batch_size": 32,
+      "sampling_method": "Euler",
+      "diffusion_form": "sigma",
+      "diffusion_norm": 1.0,
+      "last_step": "Mean",
+      "last_step_size": 0.04
+    }
+  }
+}
